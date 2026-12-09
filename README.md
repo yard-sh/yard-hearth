@@ -109,4 +109,4 @@ users reach it, `yard sandbox create preview`, publish, then
 `yard sandbox pin v0.1.0 --sandbox preview` and `yard service open --sandbox preview`.
 
 Contracts: `/docs/v1/platform/services`, `/docs/v1/platform/services/rooms`,
-`/docs/v1/platform/services/yard-auth`.
+`/docs/v1/platform/authentication/overview`.
