@@ -105,8 +105,11 @@ yard releases publish v0.1.0        # go live
 ```
 
 Nothing serves a draft: publishing is the deploy. To try a release before
-users reach it, `yard sandbox create preview`, publish, then
-`yard sandbox pin v0.1.0 --sandbox preview` and `yard service open --sandbox preview`.
+users reach it, give a sandbox a channel of its own (a second channel needs
+Pro): `yard channels create Preview`, `yard sandbox create preview` and
+`yard sandbox channel Preview --sandbox preview`, then publish with
+`--channel Preview` and `yard service open --sandbox preview`.
+`yard channels deploy v0.1.0 --channel Production` ships it.
 
 Contracts: `/docs/v1/platform/services`, `/docs/v1/platform/services/rooms`,
 `/docs/v1/platform/authentication/overview`.
