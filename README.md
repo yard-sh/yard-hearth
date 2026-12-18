@@ -109,7 +109,7 @@ users reach it, give a sandbox a channel of its own (a second channel needs
 Pro): `yard channels create Preview`, `yard sandbox create preview` and
 `yard sandbox channel Preview --sandbox preview`, then publish with
 `--channel Preview` and `yard service open --sandbox preview`.
-`yard channels set-current v0.1.0 --channel Production` ships it.
+`yard releases promote v0.1.0 --channel Production` ships it.
 
 Contracts: `/docs/v1/platform/services`, `/docs/v1/platform/services/rooms`,
 `/docs/v1/platform/authentication/overview`.
