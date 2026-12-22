@@ -2,7 +2,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers the page and every service of the project:
-//   app/__yard/auth/me                always 200: { authenticated, user_id, email, ... }
+//   app/__yard/auth/me                always 200: { authenticated, id, email, ... }
 //   app/__yard/auth/login?return=/    signs in through Yard Auth and lands in
 //                                     the app
 //   __yard/auth/logout?return=/       ends the Hearth session, not the Yard
@@ -97,10 +97,10 @@
       "you";
 
     return {
-      id: session.user_id || "",
+      id: session.id || "",
       name: name,
       email: session.email || "",
-      tier: session.tier || "",
+      tier: session.tier_name || "",
       entitlement: session.entitlement || "none",
       avatarUrl: yardUser && yardUser.avatar_url ? yardUser.avatar_url : "",
     };
