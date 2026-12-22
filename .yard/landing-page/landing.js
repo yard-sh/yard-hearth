@@ -2,7 +2,7 @@
 //
 // Who is looking comes from Yard Auth, never from code in this repo. One
 // session covers the page and every service of the project:
-//   app/__yard/auth/me                always 200: { authenticated, id, email, ... }
+//   app/__yard/auth/me                always 200: { signed_in, id, email, ... }
 //   app/__yard/auth/login?return=/    signs in through Yard Auth and lands in
 //                                     the app
 //   __yard/auth/logout?return=/       ends the Hearth session, not the Yard
@@ -85,7 +85,7 @@
     var yardState = results[1];
     var yardUser = yardState && yardState.signed_in ? yardState.user : null;
 
-    if (!session || !session.authenticated) return null;
+    if (!session || !session.signed_in) return null;
 
     // Signed in to Hearth: the app's own profile holds the username people
     // see on messages, so show that one.
