@@ -3,11 +3,11 @@
 // No ports, no listen(): Yard runs this as a fetch handler. Requests arrive
 // with the app path rooted at "/" and trusted identity headers the edge
 // verified. Signed-in visitors carry
-//   X-Yard-User-Id, X-Yard-Email, X-Yard-Entitlement, X-Yard-Tier,
-//   X-Yard-Tier-Key, X-Yard-Sandbox
+//   Yard-User-Id, Yard-Email, Yard-Entitlement, Yard-Tier-Name,
+//   Yard-Tier-Key, Yard-Sandbox
 // and a browser that asked for a guest id (POST __yard/auth/guest) carries
-// X-Yard-Guest-Id, signed in or not. Clients can never spoof these: the edge
-// strips inbound X-Yard-* first, and `yard dev` stamps the same headers
+// Yard-Guest-Id, signed in or not. Clients can never spoof these: the edge
+// strips inbound Yard-* first, and `yard dev` stamps the same headers
 // locally from the persona you pick. There is deliberately no login code
 // anywhere in this app.
 //
@@ -63,14 +63,14 @@ export default {
 
     if (url.pathname.startsWith("/api/")) {
       const started = Date.now();
-      const userId = request.headers.get("X-Yard-User-Id");
+      const userId = request.headers.get("Yard-User-Id");
       try {
         const response = await handleAPI(request, env, url);
         log("request", {
           method: request.method,
           path: url.pathname,
           status: response.status,
-          user: userId ? shortId(userId) : request.headers.get("X-Yard-Guest-Id") ? "guest" : "-",
+          user: userId ? shortId(userId) : request.headers.get("Yard-Guest-Id") ? "guest" : "-",
           ms: Date.now() - started,
         });
         return response;
@@ -181,10 +181,10 @@ async function handleAPI(request, env, url) {
 // holds it acts as that guest), and member lists and messages show every
 // member's key to everyone in the server, so a guest's key is a hash of it.
 async function identity(headers) {
-  const userId = headers.get("X-Yard-User-Id") || "";
-  const guestId = headers.get("X-Yard-Guest-Id") || "";
+  const userId = headers.get("Yard-User-Id") || "";
+  const guestId = headers.get("Yard-Guest-Id") || "";
   const guest = guestId ? await guestKey(guestId) : "";
-  return { id: userId || guest, userId, guest, email: headers.get("X-Yard-Email") || "" };
+  return { id: userId || guest, userId, guest, email: headers.get("Yard-Email") || "" };
 }
 
 async function guestKey(guestId) {
@@ -593,7 +593,7 @@ async function setRole(request, env, user, access, targetId) {
 // The only route that reaches a room. Membership and role are resolved
 // here, against the database, and travel to the room as headers it can
 // trust: nothing else can reach the room, exactly as nothing but the edge
-// can set X-Yard-*.
+// can set Yard-*.
 async function connectChannel(request, env, me, channelId) {
   const user = me.id;
   if (typeof channelId !== "string" || !ID_RE.test(channelId)) {

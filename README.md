@@ -18,7 +18,7 @@ yard dev --port 9880          # landing page: http://localhost:9880/hearth/
 There is no sign-up screen and no login code in this repo. The service is
 public, so anyone with the link uses Hearth as a guest, and Yard Auth signs
 people in when they choose to (a consent screen the first time, silent after
-that), handing the service trusted `X-Yard-*` headers. Locally, a **persona**
+that), handing the service trusted `Yard-*` headers. Locally, a **persona**
 stands in for Yard Auth, and each persona is a different user:
 
 | Persona          | Who they are             |
@@ -59,7 +59,7 @@ Basic or Pro.
 
 **Guests and accounts.** A signed-out visitor asks the edge for a guest id
 (`POST __yard/auth/guest`), and from then on every request and socket from
-that browser carries `X-Yard-Guest-Id`. Everyone is keyed by their Yard user
+that browser carries `Yard-Guest-Id`. Everyone is keyed by their Yard user
 id, or while signed out by `guest-` and a SHA-256 hash of the guest id. The
 hash matters: the guest id is the guest's credential, and member lists and
 messages show every member's key to the whole server. When a guest signs in,
